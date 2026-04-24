@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block 'title' %}
+    Job Portal - Home
+
+{% endblock %}
+
+{% block 'content' %}
+ 
+ 
+<div class="bg-blue-600 text-white text-center py-16">
+    <h2 class="text-4xl font-bold mb-4">Welcome to Job Portal</h2>
+    <p class="text-lg">Manage and Explore Jobs Easily</p>
+    <a href="{% url 'browse_job' %}" class="mt-6 inline-block bg-yellow-400 text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition">
+      Browse Jobs
+    </a>
+</div>
+ 
+
+ 
+{% endblock %}

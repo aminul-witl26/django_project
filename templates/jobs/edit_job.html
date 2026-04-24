@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+
+{% block 'title' %}
+    Add Job
+
+{% endblock %}
+
+{% block 'content' %}
+
+<div class="bg-white shadow-lg rounded-xl w-full max-w-2xl p-8">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">Job Posting Form</h2>
+
+    <form class="space-y-6" method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      <!-- Job Title -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Job Title
+        </label>
+        <input 
+          type="text" 
+          name="title"
+          value="{{ job.job_title }}"
+          class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          placeholder="Enter job title"
+          required
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Company Name
+        </label>
+        <input 
+          type="text" 
+          name="company_name"
+          value="{{ job.company_name }}"
+          class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          placeholder="Enter job title"
+          required
+        />
+      </div>
+
+
+
+      <!-- Company Logo -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Company Logo
+        </label>
+        {% if job.company_logo  %}
+        <div>
+          <img src="{{ job.company_logo.url }}" alt="Old Image" class="max-w-24" />
+        </div>
+        {% endif %}
+        <input 
+          type="file" 
+          name="logo"
+          accept="image/*"
+          class="w-full text-sm text-gray-600
+                 file:mr-4 file:py-2 file:px-4
+                 file:rounded-lg file:border-0
+                 file:text-sm file:font-semibold
+                 file:bg-blue-50 file:text-blue-700
+                 hover:file:bg-blue-100"
+        />
+      </div>
+
+      <!-- Number of Openings -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Number of Openings
+        </label>
+        <input 
+          type="number" 
+          name="openings"
+          value="{{ job.vacancy }}"
+          min="1"
+          class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          placeholder="Enter number of openings"
+          required
+        />
+      </div>
+
+      <!-- Category -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          Category
+        </label>
+        <div class="flex items-center gap-6">
+          <label class="flex items-center gap-2 text-gray-700">
+            <input 
+              type="radio" 
+              name="category" 
+              
+              value="Part-time" 
+              {% if job.category == 'Part-time' %} checked {% endif %}
+              class="text-blue-600 focus:ring-blue-500"
+              required
+            />
+            Part-time
+          </label>
+
+          <label class="flex items-center gap-2 text-gray-700">
+            <input 
+              type="radio" 
+              name="category" 
+              value="Full-time"
+              {% if job.category == "Full-time" %} checked {% endif %}
+              class="text-blue-600 focus:ring-blue-500"
+            />
+            Full-time
+          </label>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Job Description
+        </label>
+        <textarea 
+          name="description"
+          rows="4"
+          class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          placeholder="Enter job description"
+          required
+        > {{ job.description }} </textarea>
+      </div>
+
+      <!-- Skills -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Required Skills
+        </label>
+        <input 
+          type="text" 
+          name="skills"
+          value="{{ job.skils }}"
+          class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          placeholder="e.g. JavaScript, Python, Communication"
+          required
+        />
+      </div>
+
+      <!-- Submit Button -->
+      <div>
+        <button 
+          type="submit"
+          class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition duration-200"
+        >
+          Submit Job
+        </button>
+      </div>
+
+    </form>
+  </div>
+ 
+{% endblock %}
